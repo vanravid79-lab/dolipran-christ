@@ -309,7 +309,7 @@
         }
 
         .in .cal-frame {
-            animation: cal-in .9s cubic-bezier(.2, 1.3, .4, 1) forwards
+            animation: cal-in .45s cubic-bezier(.2, 1.3, .4, 1) forwards
         }
 
         .cal-head {
@@ -777,6 +777,10 @@
                 opacity: 1;
                 visibility: visible
             }
+
+            .js .cal-frame {
+                opacity: 1
+            }
         }
     </style>
 </head>
@@ -937,6 +941,9 @@
             var COLORS = ['#ffd800', '#e3263a', '#00aeef', '#2fbf5f', '#fff'];
             var KH = '០១២៣៤៥៦៧៨៩';
             var days = [];
+            /* Calendar speed (ms): smaller = faster */
+            var START = 600;  // pause before counting starts
+            var STEP = 50;    // time between days
             slot.classList.add('js');
 
             /* 1 December 2026 is a Tuesday: two empty cells in a Sunday-first week */
@@ -990,9 +997,9 @@
                 caption.className = 'cal-caption';
                 caption.textContent = 'រាប់ថ្ងៃទៅដល់ថ្ងៃណូអែល…';
                 days.slice(0, 24).forEach(function (cell, i) {
-                    later(1000 + i * 110, function () { cell.classList.add('lit'); });
+                    later(START + i * STEP, function () { cell.classList.add('lit'); });
                 });
-                later(3900, christmas);
+                later(START + 24 * STEP + 70, christmas);
             }
 
             /* Scene 2: December 25 lights up */
@@ -1001,8 +1008,8 @@
                 caption.textContent = '២៥ ធ្នូ • ថ្ងៃបុណ្យណូអែល';
                 caption.className = 'cal-caption big';
                 burst(xmas, 90);
-                later(400, function () { burst(xmas, 60); });
-                later(850, reveal);
+                later(200, function () { burst(xmas, 60); });
+                later(450, reveal);
             }
 
             /* Scene 3: the products appear out of the 25th */
